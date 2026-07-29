@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* OptumSans is proprietary; Inter is the closest publicly available match to Neue Haas Grotesk */
+:root {
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}

@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      GENBLAZE_MOCK: "true"          # runs with zero API keys
+      AUTH_DEV_MODE: "true"          # accepts X-Clinician-Id / X-Role headers
+      PUBLIC_BASE_URL: "http://localhost:3001"
+      PATIENT_LINK_BASE: "http://localhost:3001"
+      # --- to run real models, set GENBLAZE_MOCK: "false" and provide one key: ---
+      # GMI_API_KEY: "${GMI_API_KEY}"   # entire pipeline (GMI proxies OpenAI/Anthropic/Google)
+      # SCRIPT_MODEL: "openai/gpt-5.6-terra"   # or openai/gpt-5.6-sol, anthropic/claude-sonnet-5
+      #   (only add OPENAI_API_KEY / ANTHROPIC_API_KEY if SCRIPT_PROVIDER=openai|anthropic)
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: "http://localhost:3001"
+    depends_on:
+      - backend
